@@ -40,7 +40,7 @@ jobs:
             compiler:
               c_compiler: clang-cl
               cpp_compiler: clang-cl
-          - os: macos-14
+          - os: xcode-27
             ccache-variant: sccache
             compiler:
               c_compiler: clang

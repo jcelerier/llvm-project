@@ -7,9 +7,7 @@ description: >-
 inputs:
   previous-artifact:
     description: >-
-      A unique descriptor for the artifact from the previous stage.  This will
-      be used to construct the final artifact pattern, which is:
-      $RUNNER_OS-$RUNNER_ARCH-$PREVIOUS_ARTIFACT-*
+      Prefix of the source and build artifacts to restore from the previous stage.
     required: false
     type: 'string'
 
@@ -46,7 +44,7 @@ runs:
       id: download
       uses: actions/download-artifact@6b208ae046db98c579e8a3aa621ab581ff575935 # v4.1.1
       with:
-        pattern: ${{ runner.os }}-${{ runner.arch }}-${{ inputs.previous-artifact }}-*
+        pattern: ${{ inputs.previous-artifact }}-*
         merge-multiple: true
 
     - name: Unpack Artifact

@@ -15,6 +15,7 @@ on:
     paths:
       - '.github/workflows/llvm-project-tests.yml'
       - '.github/workflows/llvm-project-workflow-tests.yml'
+      - '.github/workflows/setup-macos-x86_64/*'
 
 concurrency:
   # Skip intermediate builds: always.
